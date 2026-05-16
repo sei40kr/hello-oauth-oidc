@@ -1,23 +1,22 @@
 {
+  description = "OAuth/OIDC learning project in Rust";
+
   inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
+    blueprint.url = "github:numtide/blueprint";
+    blueprint.inputs.nixpkgs.follows = "nixpkgs";
+    treefmt.url = "github:numtide/treefmt-nix";
+    treefmt.inputs.nixpkgs.follows = "nixpkgs";
+    git-hooks.url = "github:cachix/git-hooks.nix";
+    git-hooks.inputs.nixpkgs.follows = "nixpkgs";
     fenix.url = "github:nix-community/fenix";
-
-    flake-parts.url = "github:hercules-ci/flake-parts";
-
-    nixpkgs.url = "github:NixOS/nixpkgs";
+    fenix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { flake-parts, ... }@inputs:
-    let
-      inherit (flake-parts.lib) mkFlake;
-    in
-    mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" ];
-
-      perSystem = { pkgs, inputs', ... }: {
-        devShells.default = pkgs.callPackage ./dev-shell.nix {
-          rust-toolchain_stable = inputs'.fenix.packages.stable.toolchain;
-        };
-      };
+  outputs =
+    inputs:
+    inputs.blueprint {
+      inherit inputs;
+      prefix = "nix";
     };
 }
