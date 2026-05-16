@@ -4,6 +4,7 @@ members = [
     "auth_server",
     "resource_server",
     "client",
+    "shared",
 ]
 
 [workspace.package]
