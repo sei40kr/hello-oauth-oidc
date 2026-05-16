@@ -9,3 +9,14 @@ description = "OAuth 2.0 / OIDC Authorization Server (IdP)"
 
 [lints]
 workspace = true
+
+[dependencies]
+async-trait = "0.1"
+thiserror = "2"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "auth_server"
+path = "src/main.rs"

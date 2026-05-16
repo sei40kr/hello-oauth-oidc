@@ -1,0 +1,19 @@
+//! OAuth 2.0 / OIDC Authorization Server.
+//!
+//! Layered after Clean Architecture (Robert C. Martin). The dependency
+//! rule is one-way: outer rings depend on inner rings, never the reverse.
+//!
+//! - [`domain`] — *Entities* ring. Protocol-level entities and value
+//!   objects (users, clients, scopes, authorization codes, tokens,
+//!   consent) and the repository interfaces tied to them. No dependency
+//!   on HTTP, storage, JSON, or any outer ring.
+//! - [`application`] — *Use Cases* ring. Application-specific models and
+//!   the boundary interfaces (e.g. [`application::session`]) that outer
+//!   adapters implement. May depend on [`domain`], nothing else.
+//! - *Interface Adapters / Frameworks & Drivers* (future
+//!   `infrastructure` module) — concrete implementations of the
+//!   interfaces above: HTTP handlers, database-backed repositories,
+//!   in-memory stores.
+
+pub mod application;
+pub mod domain;
