@@ -1,0 +1,11 @@
+[package]
+name = "client"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OAuth 2.0 / OIDC Relying Party web client"
+
+[lints]
+workspace = true
