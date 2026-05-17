@@ -61,15 +61,8 @@ pub struct LoginSession {
 
 impl LoginSession {
     #[must_use]
-    pub fn establish(
-        id: SessionId,
-        user_id: UserId,
-        issued_at: SystemTime,
-        ttl: Duration,
-    ) -> Self {
-        let expires_at = issued_at
-            .checked_add(ttl)
-            .unwrap_or(SystemTime::UNIX_EPOCH);
+    pub fn establish(id: SessionId, user_id: UserId, issued_at: SystemTime, ttl: Duration) -> Self {
+        let expires_at = issued_at.checked_add(ttl).unwrap_or(SystemTime::UNIX_EPOCH);
         Self {
             id,
             user_id,
@@ -106,7 +99,7 @@ impl LoginSession {
 
 /// Browser-bound session store interface.
 #[async_trait]
-pub trait LoginSessionRepository: Send + Sync {
+pub trait LoginSessionRepository: Send + Sync + std::fmt::Debug {
     async fn create(&self, session: LoginSession) -> Result<(), RepositoryError>;
 
     async fn find(&self, id: &SessionId) -> Result<Option<LoginSession>, RepositoryError>;

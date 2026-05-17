@@ -18,13 +18,10 @@ use crate::domain::user::{User, UserId, Username};
 
 /// Reads and writes for [`User`] aggregates.
 #[async_trait]
-pub trait UserRepository: Send + Sync {
+pub trait UserRepository: Send + Sync + std::fmt::Debug {
     async fn find_by_id(&self, id: &UserId) -> Result<Option<User>, RepositoryError>;
 
-    async fn find_by_username(
-        &self,
-        username: &Username,
-    ) -> Result<Option<User>, RepositoryError>;
+    async fn find_by_username(&self, username: &Username) -> Result<Option<User>, RepositoryError>;
 
     /// Insert or update. Implementations decide whether to enforce
     /// `Conflict` on insert-of-duplicate or behave idempotently.
@@ -35,7 +32,7 @@ pub trait UserRepository: Send + Sync {
 /// are out of scope for now — this server treats client registration as
 /// configuration.
 #[async_trait]
-pub trait ClientRepository: Send + Sync {
+pub trait ClientRepository: Send + Sync + std::fmt::Debug {
     async fn find_by_id(&self, id: &ClientId) -> Result<Option<Client>, RepositoryError>;
 }
 
@@ -45,7 +42,7 @@ pub trait ClientRepository: Send + Sync {
 /// callers: a second redemption of the same code MUST return `None` (or
 /// equivalent). RFC 6749 §4.1.2 (and §10.5) require single-use semantics.
 #[async_trait]
-pub trait AuthorizationCodeRepository: Send + Sync {
+pub trait AuthorizationCodeRepository: Send + Sync + std::fmt::Debug {
     /// Persist a freshly issued code.
     async fn store(&self, code: AuthorizationCode) -> Result<(), RepositoryError>;
 
@@ -59,7 +56,7 @@ pub trait AuthorizationCodeRepository: Send + Sync {
 
 /// Refresh-token persistence + revocation.
 #[async_trait]
-pub trait RefreshTokenRepository: Send + Sync {
+pub trait RefreshTokenRepository: Send + Sync + std::fmt::Debug {
     async fn store(&self, token: RefreshToken) -> Result<(), RepositoryError>;
 
     async fn find(
@@ -75,7 +72,7 @@ pub trait RefreshTokenRepository: Send + Sync {
 /// Persistent record of which scopes a user has previously granted to a
 /// client. Keyed by `(user_id, client_id)`.
 #[async_trait]
-pub trait ConsentRepository: Send + Sync {
+pub trait ConsentRepository: Send + Sync + std::fmt::Debug {
     async fn find(
         &self,
         user_id: &UserId,
@@ -86,9 +83,5 @@ pub trait ConsentRepository: Send + Sync {
     async fn save(&self, consent: Consent) -> Result<(), RepositoryError>;
 
     /// Idempotent: revoking a non-existent consent is not an error.
-    async fn revoke(
-        &self,
-        user_id: &UserId,
-        client_id: &ClientId,
-    ) -> Result<(), RepositoryError>;
+    async fn revoke(&self, user_id: &UserId, client_id: &ClientId) -> Result<(), RepositoryError>;
 }

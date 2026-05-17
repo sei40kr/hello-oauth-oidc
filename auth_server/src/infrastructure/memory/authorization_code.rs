@@ -53,7 +53,6 @@ mod tests {
     use std::time::{Duration, SystemTime};
 
     use super::*;
-    use crate::domain::authorization_code::{CodeChallengeMethod, PkceChallenge};
     use crate::domain::client::{ClientId, RedirectUri};
     use crate::domain::scope::ScopeSet;
     use crate::domain::user::UserId;
@@ -65,12 +64,6 @@ mod tests {
             UserId::new("u").expect("non-empty"),
             RedirectUri::new("https://app.example/cb").expect("valid"),
             ScopeSet::new(),
-            PkceChallenge::new(
-                "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
-                CodeChallengeMethod::S256,
-            )
-            .expect("valid"),
-            None,
             SystemTime::UNIX_EPOCH,
             Duration::from_mins(1),
         )

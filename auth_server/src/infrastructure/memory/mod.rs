@@ -15,6 +15,7 @@ pub mod authorization_code;
 pub mod client;
 pub mod consent;
 pub mod login_session;
+pub mod pending;
 pub mod refresh_token;
 pub mod seed;
 pub mod user;
@@ -23,6 +24,7 @@ pub use authorization_code::InMemoryAuthorizationCodeRepository;
 pub use client::InMemoryClientRepository;
 pub use consent::InMemoryConsentRepository;
 pub use login_session::InMemoryLoginSessionRepository;
+pub use pending::InMemoryPendingAuthorizationRepository;
 pub use refresh_token::InMemoryRefreshTokenRepository;
 pub use user::InMemoryUserRepository;
 

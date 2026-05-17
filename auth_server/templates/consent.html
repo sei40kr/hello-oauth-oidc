@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Consent{% endblock %}
+{% block body %}
+<h1>{{ client_id }} wants to access your account</h1>
+<p>The following permissions will be granted:</p>
+<ul class="scopes">
+{% for scope in scopes %}<li>{{ scope }}</li>{% endfor %}
+</ul>
+<form method="post" action="/consent">
+<input type="hidden" name="pending_id" value="{{ pending_id }}">
+<div class="actions">
+<button class="primary" name="decision" value="approve" type="submit">Approve</button>
+<button class="secondary" name="decision" value="deny" type="submit">Deny</button>
+</div>
+</form>
+{% endblock %}

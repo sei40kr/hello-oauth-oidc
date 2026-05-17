@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f7fb;color:#222;margin:0;padding:2.5rem;display:flex;justify-content:center;}
+main{background:#fff;border-radius:.75rem;box-shadow:0 1px 6px rgba(0,0,0,.08);padding:2rem;max-width:32rem;width:100%;}
+h1{font-size:1.25rem;margin-top:0;}
+label{display:flex;flex-direction:column;margin-bottom:1rem;font-size:.9rem;}
+input{margin-top:.25rem;padding:.5rem;border:1px solid #ccc;border-radius:.25rem;font-size:1rem;}
+.actions{display:flex;gap:.5rem;}
+button{padding:.5rem 1rem;border:0;border-radius:.25rem;font-size:.95rem;cursor:pointer;}
+button.primary{background:#2952c2;color:#fff;}
+button.secondary{background:#e2e4ea;color:#222;}
+.error{background:#fce8e6;color:#a8261a;padding:.5rem .75rem;border-radius:.25rem;margin-bottom:1rem;}
+ul.scopes{padding-left:1.25rem;}
+.muted{color:#666;font-size:.85rem;}
+</style>
+</head>
+<body><main>{% block body %}{% endblock %}</main></body>
+</html>

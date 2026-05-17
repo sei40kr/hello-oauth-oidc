@@ -12,11 +12,11 @@
 //!   can rotate / revoke it.
 //! - [`IdToken`]: an OIDC concept distinct from the access token. Domain
 //!   models the claim set; signing/serialization is an adapter concern.
+//!   The `nonce` field is deferred until the OIDC follow-up issue.
 
 use std::fmt;
 use std::time::{Duration, SystemTime};
 
-use crate::domain::authorization_code::Nonce;
 use crate::domain::client::ClientId;
 use crate::domain::error::ValidationError;
 use crate::domain::scope::ScopeSet;
@@ -127,9 +127,7 @@ impl AccessToken {
         issued_at: SystemTime,
         ttl: Duration,
     ) -> Self {
-        let expires_at = issued_at
-            .checked_add(ttl)
-            .unwrap_or(SystemTime::UNIX_EPOCH);
+        let expires_at = issued_at.checked_add(ttl).unwrap_or(SystemTime::UNIX_EPOCH);
         Self {
             value,
             client_id,
@@ -197,9 +195,7 @@ impl RefreshToken {
         issued_at: SystemTime,
         ttl: Duration,
     ) -> Self {
-        let expires_at = issued_at
-            .checked_add(ttl)
-            .unwrap_or(SystemTime::UNIX_EPOCH);
+        let expires_at = issued_at.checked_add(ttl).unwrap_or(SystemTime::UNIX_EPOCH);
         Self {
             value,
             client_id,
@@ -247,15 +243,11 @@ impl RefreshToken {
 }
 
 /// Issued OIDC ID token.
-///
-/// `nonce` is carried through from the original authorization request when
-/// present (OIDC Core §3.1.2.1) so clients can defend against replay.
 #[derive(Debug, Clone)]
 pub struct IdToken {
     value: IdTokenValue,
     client_id: ClientId,
     user_id: UserId,
-    nonce: Option<Nonce>,
     issued_at: SystemTime,
     expires_at: SystemTime,
 }
@@ -266,18 +258,14 @@ impl IdToken {
         value: IdTokenValue,
         client_id: ClientId,
         user_id: UserId,
-        nonce: Option<Nonce>,
         issued_at: SystemTime,
         ttl: Duration,
     ) -> Self {
-        let expires_at = issued_at
-            .checked_add(ttl)
-            .unwrap_or(SystemTime::UNIX_EPOCH);
+        let expires_at = issued_at.checked_add(ttl).unwrap_or(SystemTime::UNIX_EPOCH);
         Self {
             value,
             client_id,
             user_id,
-            nonce,
             issued_at,
             expires_at,
         }
@@ -296,11 +284,6 @@ impl IdToken {
     #[must_use]
     pub const fn user_id(&self) -> &UserId {
         &self.user_id
-    }
-
-    #[must_use]
-    pub const fn nonce(&self) -> Option<&Nonce> {
-        self.nonce.as_ref()
     }
 
     #[must_use]

@@ -8,4 +8,6 @@
 //! aggregate in process so the server can be exercised end-to-end
 //! without any external store.
 
+pub mod crypto;
+pub mod http;
 pub mod memory;
