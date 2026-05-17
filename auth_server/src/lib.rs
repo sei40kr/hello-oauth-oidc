@@ -10,10 +10,11 @@
 //! - [`application`] — *Use Cases* ring. Application-specific models and
 //!   the boundary interfaces (e.g. [`application::session`]) that outer
 //!   adapters implement. May depend on [`domain`], nothing else.
-//! - *Interface Adapters / Frameworks & Drivers* (future
-//!   `infrastructure` module) — concrete implementations of the
-//!   interfaces above: HTTP handlers, database-backed repositories,
-//!   in-memory stores.
+//! - [`infrastructure`] — *Interface Adapters / Frameworks & Drivers*
+//!   ring. Concrete implementations of the interfaces above: in-memory
+//!   stores today; HTTP handlers, database-backed repositories, and
+//!   other drivers later.
 
 pub mod application;
 pub mod domain;
+pub mod infrastructure;
